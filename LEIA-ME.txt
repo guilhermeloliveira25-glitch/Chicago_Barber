@@ -1,18 +1,17 @@
 ORDEM PARA APLICAR
 
-1) No Supabase (SQL Editor), rode a migração:
-     supabase/migrations/20261115000000_contato_e_conflitos.sql
-   (só adiciona e atualiza; o site atual continua funcionando)
+1) No Supabase (SQL Editor), rode, nesta ordem:
+     supabase/migrations/20261115000000_contato_e_conflitos.sql   (versão atualizada; pode rodar de novo sem problema)
+     supabase/migrations/20261117000000_cliente_cancela_remarca.sql   (nova)
 
-2) Extraia este zip na RAIZ do projeto (mesclando as pastas app, components, lib, supabase, public).
+2) Extraia este zip na RAIZ do projeto (mesclando as pastas).
 
-3) Rode:  npm run build   e depois   npm run dev   e teste (veja abaixo).
+3) Abra lib/site.ts e preencha  whatsapp: "11999999999"  (DDD + número, só números)
+   -> aparece o ícone do WhatsApp no rodapé (ao lado do Instagram), a linha
+      "Chamar no WhatsApp" na seção Unidade e os atalhos de "Fale com a barbearia".
 
-4) Publique (git add -A / commit / push).
+4) npm run build  ->  npm run dev  ->  teste  ->  git add . / commit / push.
 
-5) SÓ DEPOIS de publicado e testado, rode no Supabase:
-     supabase/migrations/20261115010000_hardening_appointments.sql
-
-APAGAR do projeto (o zip não apaga arquivos):
-  public/videos/            (não é mais usado)
-  public/icons/contact.png  (não é mais usado)
+PRAZO PARA O CLIENTE ALTERAR: 2 horas antes do horário.
+  Para mudar: troque v_min_hours nas DUAS funções do SQL 20261117 (cancel_my_appointment e
+  reschedule_my_appointment) e SITE.minNoticeHours em lib/site.ts (precisam ser iguais).

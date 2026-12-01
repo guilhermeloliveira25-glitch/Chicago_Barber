@@ -17,6 +17,10 @@ export const SITE = {
   // Link do Google Maps usado no botão "Como chegar"
   mapsUrl: "https://share.google/qvU5kILEKyJJQnymC",
 
+  // Prazo mínimo (em horas) para o cliente cancelar/remarcar pelo site.
+  // Precisa ser igual ao v_min_hours das funções do banco (migração 20261117).
+  minNoticeHours: 2,
+
   // Só números, com DDD (ex.: "11999999999")
   phone: "",
   whatsapp: "",

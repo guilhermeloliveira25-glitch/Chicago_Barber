@@ -146,8 +146,14 @@ $$;
 revoke all on function public.create_appointment(text[], date, time) from public, anon;
 grant execute on function public.create_appointment(text[], date, time) to authenticated;
 
--- 3) Cliente vê quais horários do dia já estão ocupados (só intervalos, sem dados de ninguém)
-create or replace function public.get_busy_slots(p_date date)
+-- 3) Cliente vê quais horários do dia já estão ocupados (só intervalos, sem dados de ninguém).
+--    p_exclude (opcional) ignora um agendamento: usado na remarcação.
+drop function if exists public.get_busy_slots(date);
+
+create or replace function public.get_busy_slots(
+  p_date    date,
+  p_exclude uuid default null
+)
 returns table (starts_at text, ends_at text)
 language sql
 stable
@@ -159,11 +165,12 @@ as $$
   from public.appointments a
   where a.date = p_date
     and a.status <> 'cancelled'
+    and (p_exclude is null or a.id <> p_exclude)
   order by a.start_time;
 $$;
 
-revoke all on function public.get_busy_slots(date) from public, anon;
-grant execute on function public.get_busy_slots(date) to authenticated;
+revoke all on function public.get_busy_slots(date, uuid) from public, anon;
+grant execute on function public.get_busy_slots(date, uuid) to authenticated;
 
 -- 4) Agenda do admin: agora com nome e telefone de contato.
 --    (O tipo de retorno mudou, por isso a função é recriada.)
